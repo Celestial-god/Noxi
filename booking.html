@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>✧ noxi_.editz · instagram dm</title>
+  <!-- Font & icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 10% 30%, #2b1a2c, #120c1a);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      color: #fef5ff;
+    }
+
+    .glass-panel {
+      background: rgba(28, 18, 35, 0.8);
+      backdrop-filter: blur(14px) saturate(180%);
+      -webkit-backdrop-filter: blur(14px) saturate(180%);
+      border: 1px solid rgba(225, 48, 108, 0.4);
+      border-radius: 2.5rem;
+      padding: 2rem 1.8rem;
+      max-width: 860px;
+      width: 100%;
+      box-shadow: 0 35px 65px -10px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 69, 129, 0.25) inset;
+      transition: all 0.25s ease;
+    }
+
+    .glass-panel:hover {
+      border-color: rgba(255, 48, 108, 0.7);
+      box-shadow: 0 40px 75px -5px #1f0f1f;
+    }
+
+    .instagram-head {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .instagram-head i {
+      font-size: 3.2rem;
+      background: linear-gradient(45deg, #f9ce34, #ee2a7b, #6228d7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 8px 12px #b13e7c);
+    }
+
+    /* Header link style - inherits gradient and removes default underline */
+    .instagram-head h1 {
+      margin: 0;
+      font-size: 2.2rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .header-link {
+      text-decoration: none;
+      background: linear-gradient(145deg, #ffb6d9, #ff779f);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      transition: all 0.2s ease;
+      display: inline-block;
+    }
+
+    .header-link:hover {
+      transform: scale(1.02);
+      filter: brightness(1.2);
+      text-shadow: 0 0 8px rgba(255, 119, 159, 0.5);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1rem;
+      justify-content: center;
+      margin: 1.5rem 0 1rem;
+    }
+
+    .badge {
+      background: rgba(28, 14, 32, 0.7);
+      border: 1px solid #c13584;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-size: 1rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .badge i {
+      color: #ee2a7b;
+      font-size: 1.2rem;
+    }
+
+    /* ----- CORE MESSAGE (box remains) ----- */
+    .core-message {
+      background: #1f1426e0;
+      border-left: 8px solid #ee2a7b;
+      border-radius: 2rem;
+      padding: 1.5rem 1.5rem;
+      margin: 2rem 0 1.5rem;
+      font-size: 1.2rem;
+      line-height: 1.6;
+      font-weight: 400;
+      box-shadow: 0 15px 25px -15px #170917;
+      word-break: break-word;
+    }
+
+    .core-message .instagram-link {
+      background: linear-gradient(145deg, #ee2a7b, #c13584);
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.3rem 1rem;
+      border-radius: 60px;
+      display: inline-block;
+      margin: 0.2rem 0.1rem;
+      border: 1px solid #ff8db3;
+      box-shadow: 0 6px 14px rgba(238, 42, 123, 0.6);
+      transition: 0.2s;
+      white-space: nowrap;
+      font-size: 1.1rem;
+    }
+
+    .core-message .instagram-link:hover {
+      background: linear-gradient(145deg, #d9226b, #ac2f76);
+      transform: scale(1.02) translateY(-2px);
+      box-shadow: 0 12px 20px #a02563;
+      border-color: #ffb0cc;
+    }
+
+    .core-message .instagram-link i {
+      margin-right: 6px;
+      font-size: 1.1rem;
+    }
+
+    /* inline username link – plain (no box) as requested */
+    .core-message .inline-username-link {
+      color: #ffb0cc;
+      text-decoration: underline;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .core-message .inline-username-link:hover {
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    /* feature blocks */
+    .instruction-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      margin: 1.5rem 0 1.5rem;
+    }
+
+    .step-card {
+      flex: 1 1 130px;
+      background: rgba(22, 10, 26, 0.7);
+      border-radius: 1.5rem;
+      padding: 1rem 0.5rem;
+      text-align: center;
+      backdrop-filter: blur(5px);
+      border: 1px solid #b23e78;
+      transition: 0.2s;
+    }
+
+    .step-card:hover {
+      border-color: #ff78b3;
+      background: rgba(52, 22, 48, 0.8);
+    }
+
+    .step-card i {
+      font-size: 2rem;
+      background: linear-gradient(45deg, #f777b3, #fd1d6b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.3rem;
+    }
+
+    .step-card span {
+      display: block;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #ffd1e6;
+    }
+
+    .timer-hint {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      background: #2b1a31;
+      padding: 0.6rem 1.5rem;
+      border-radius: 60px;
+      width: fit-content;
+      margin: 1.5rem auto 0.8rem;
+      border: 1px solid #ee2a7b;
+      flex-wrap: wrap;
+    }
+
+    .timer-hint i {
+      color: #fedb5f;
+      font-size: 1.5rem;
+    }
+
+    .timer-hint strong {
+      font-size: 1.2rem;
+      font-weight: 600;
+      background: linear-gradient(145deg, #ffe099, #f5c542);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .footnote {
+      font-size: 0.9rem;
+      color: #ffbfd7;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 2.5rem;
+      padding: 0.8rem 1.2rem;
+      text-align: center;
+      margin-top: 2rem;
+      border: 1px dashed #c13584;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footnote i {
+      color: #f9c74f;
+      font-size: 1.2rem;
+    }
+
+    hr {
+      border: none;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #ee2a7b, #f777b3, #ee2a7b, transparent);
+      margin: 1.2rem 0;
+      opacity: 0.5;
+    }
+
+    /* style for username link elsewhere (kept as box) */
+    a.username-link {
+      color: #ffb0cc;
+      text-decoration: none;
+      font-weight: 600;
+      background: #3a1f35;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      border: 1px solid #ee2a7b;
+      transition: 0.2s;
+      display: inline-block;
+      margin: 0 2px;
+      font-size: 0.95rem;
+    }
+
+    a.username-link:hover {
+      background: #ee2a7b;
+      color: white;
+      border-color: white;
+      transform: scale(1.02);
+    }
+
+    /* extra info row */
+    .extra-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.5rem;
+      justify-content: center;
+      font-size: 0.95rem;
+      align-items: center;
+    }
+
+    .extra-info span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Mobile-specific adjustments */
+    @media (max-width: 480px) {
+      .glass-panel {
+        padding: 1.5rem 1.2rem;
+        border-radius: 2rem;
+      }
+
+      .instagram-head i {
+        font-size: 2.8rem;
+      }
+
+      .instagram-head h1 {
+        font-size: 1.8rem;
+      }
+
+      .badge {
+        font-size: 0.9rem;
+        padding: 0.4rem 1rem;
+      }
+
+      .badge i {
+        font-size: 1rem;
+      }
+
+      .core-message {
+        font-size: 1rem;
+        padding: 1.2rem;
+      }
+
+      .core-message .instagram-link {
+        font-size: 1rem;
+        padding: 0.2rem 0.8rem;
+      }
+
+      .core-message .instagram-link i {
+        font-size: 1rem;
+      }
+
+      .instruction-grid {
+        gap: 0.7rem;
+      }
+
+      .step-card {
+        flex: 1 1 100px;
+        padding: 0.8rem 0.3rem;
+      }
+
+      .step-card i {
+        font-size: 1.6rem;
+      }
+
+      .step-card span {
+        font-size: 0.8rem;
+      }
+
+      .timer-hint {
+        padding: 0.5rem 1rem;
+      }
+
+      .timer-hint i {
+        font-size: 1.3rem;
+      }
+
+      .timer-hint strong {
+        font-size: 1rem;
+      }
+
+      .footnote {
+        font-size: 0.8rem;
+        padding: 0.7rem 1rem;
+      }
+
+      .extra-info {
+        gap: 0.8rem;
+        font-size: 0.85rem;
+      }
+
+      a.username-link {
+        font-size: 0.85rem;
+        padding: 0.15rem 0.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glass-panel">
+
+    <!-- header with clickable instagram logo and clickable title (only noxi_.editz) -->
+    <div class="instagram-head">
+      <i class="fab fa-instagram"></i>
+      <h1>
+        <a href="https://www.instagram.com/noxi_.editz?igsh=dGR4Zzg0ZW9xbGlx" target="_blank" rel="noopener noreferrer" class="header-link">
+          noxi_.editz
+        </a>
+      </h1>
+    </div>
+
+    <!-- badges: what you need -->
+    <div class="badge-row">
+      <span class="badge"><i class="fas fa-comment-dots"></i> mention details</span>
+      <span class="badge"><i class="fas fa-film"></i> video clips</span>
+      <span class="badge"><i class="fas fa-hourglass-half"></i> 12h reply</span>
+    </div>
+
+    <!-- MAIN MESSAGE – PROFESSIONAL ENGLISH, UPDATED USERNAME AND LINK -->
+    <div class="core-message">
+      ✦ Click on 
+      <a href="https://www.instagram.com/noxi_.editz?igsh=dGR4Zzg0ZW9xbGlx" target="_blank" rel="noopener noreferrer" class="instagram-link">
+        <i class="fab fa-instagram"></i> this link
+      </a> 
+      to open a direct message with 
+      <a href="https://www.instagram.com/noxi_.editz?igsh=dGR4Zzg0ZW9xbGlx" target="_blank" rel="noopener noreferrer" class="inline-username-link">noxi_.editz</a> 
+      on Instagram. In your message, please describe the edits you require and attach your video clips. You will receive a response within 12 hours.
+    </div>
+
+    <!-- step by step (visual) -->
+    <div class="instruction-grid">
+      <div class="step-card">
+        <i class="fas fa-mouse-pointer"></i>
+        <span>1. click the link above</span>
+      </div>
+      <div class="step-card">
+        <i class="fas fa-pencil-alt"></i>
+        <span>2. describe your edit</span>
+      </div>
+      <div class="step-card">
+        <i class="fas fa-paperclip"></i>
+        <span>3. attach video clips</span>
+      </div>
+      <div class="step-card">
+        <i class="fas fa-clock"></i>
+        <span>4. wait ≤12h</span>
+      </div>
+    </div>
+
+    <!-- timer guarantee -->
+    <div class="timer-hint">
+      <i class="fas fa-stopwatch"></i>
+      <span>⏳ answer within </span>
+      <strong>12 hours</strong>
+    </div>
+
+    <hr>
+
+    <!-- extra info: username as clickable link (box remains, with parentheses) -->
+    <div class="extra-info">
+      <span><i class="fab fa-instagram" style="color:#ee2a7b;"></i> Instagram: 
+        <a href="https://www.instagram.com/noxi_.editz?igsh=dGR4Zzg0ZW9xbGlx" target="_blank" rel="noopener noreferrer" class="username-link">@noxi_.editz</a>
+      </span>
+      <span><i class="fas fa-external-link-alt" style="color:#ee2a7b;"></i> opens in new tab</span>
+      <span><i class="fas fa-video" style="color:#ff7c60;"></i> don't forget clips</span>
+    </div>
+
+    <!-- PROFESSIONAL FOOTNOTE (improved English, updated username and link) -->
+    <div class="footnote">
+      <i class="fas fa-lightbulb"></i> 
+      <span>In case the link does not open a direct message automatically, please manually copy 
+        <a href="https://www.instagram.com/noxi_.editz?igsh=dGR4Zzg0ZW9xbGlx" target="_blank" rel="noopener noreferrer" style="color:#ffb0cc; font-weight:600; text-decoration:underline;">(@noxi_.editz)</a> 
+        into Instagram and start a new conversation. Be sure to attach your video clips there — you will receive a reply within 12 hours.
+      </span>
+    </div>
+
+    <!-- tiny extra reassurance -->
+    <p style="text-align: center; margin-top: 1.5rem; opacity:0.7; font-size:0.85rem;">
+      <i class="fas fa-check-circle" style="color:#fd1d6b;"></i> ready to mention your edit & upload clips
+    </p>
+  </div>
+</body>
+</html>

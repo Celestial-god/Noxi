@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PREMIUM SOUND VAULT</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #0b0e17;
+            background-image: radial-gradient(circle at 30% 10%, #1f263b 0%, #090b12 95%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+            background: rgba(5, 7, 15, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.25);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: #ffd966;
+            filter: drop-shadow(0 0 5px #f0b000);
+        }
+
+        .logo span {
+            font-size: 1.6rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ffffff, #ffdb7c);
+            background-clip: text;
+           -webkit-background-clip: text;
+           -webkit-text-fill-color: transparent;
+        }
+
+        .back-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid #ffd966;
+            color: #ffd966;
+            padding: 0.6rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #ffd966;
+            color: #0b0e17;
+            box-shadow: 0 0 15px #ffd966;
+        }
+
+        .back-btn.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .main {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .folders-view {
+            display: block;
+        }
+
+        .folders-view.hidden {
+            display: none;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-head i {
+            font-size: 2rem;
+            color: #ffd966;
+        }
+
+        .section-head h2 {
+            font-weight: 400;
+            font-size: 2rem;
+            color: #eef2ff;
+        }
+
+        .folder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .folder-card {
+            background: rgba(20, 25, 45, 0.7);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 28px;
+            padding: 1.4rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .folder-card:hover {
+            background: rgba(40, 48, 78, 0.9);
+            border-color: #ffd966;
+            transform: translateY(-4px);
+        }
+
+        .folder-icon {
+            font-size: 2.5rem;
+            color: #ffd966;
+        }
+
+        .folder-info {
+            flex: 1;
+        }
+
+        .folder-name {
+            font-weight: 500;
+            color: white;
+            line-height: 1.4;
+        }
+
+        .folder-meta {
+            font-size: 0.7rem;
+            color: #8f9bb5;
+            margin-top: 5px;
+        }
+
+        .files-view {
+            display: none;
+        }
+
+        .files-view.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0.3; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .folder-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .folder-header i {
+            font-size: 2.5rem;
+            color: #ffd966;
+        }
+
+        .folder-header h1 {
+            font-size: 2rem;
+            font-weight: 500;
+            color: #ffd966;
+            word-break: break-word;
+        }
+
+        /* Notice Box - NEW */
+        .notice-box {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid #ffd966;
+            border-radius: 16px;
+            padding: 1.2rem 1.8rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .notice-box i {
+            font-size: 2rem;
+            color: #ffd966;
+        }
+
+        .notice-text {
+            color: #fff;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .notice-text strong {
+            color: #ffd966;
+            font-weight: 600;
+        }
+
+        .notice-text a {
+            color: #ffd966;
+            text-decoration: none;
+            border-bottom: 1px dashed #ffd966;
+        }
+
+        .notice-text a:hover {
+            color: #ffe484;
+            border-bottom-style: solid;
+        }
+
+        .audio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .audio-card {
+            background: rgba(10, 14, 25, 0.8);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            border-radius: 32px;
+            padding: 1.8rem 1.4rem 1.4rem;
+            transition: 0.2s;
+        }
+
+        .audio-card:hover {
+            border-color: #ffd966;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+
+        .audio-icon {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #ffd966;
+            margin-bottom: 0.8rem;
+        }
+
+        .audio-name {
+            background: rgba(0,0,0,0.3);
+            border-radius: 40px;
+            padding: 0.5rem;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #ffd966;
+            margin: 1rem 0;
+            word-break: break-word;
+        }
+
+        /* Google Drive iframe player */
+        .drive-player {
+            width: 100%;
+            height: 50px;
+            border: none;
+            border-radius: 30px;
+            background: #0f1322;
+            margin: 10px 0;
+        }
+
+        .download-zone {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.8rem;
+        }
+
+        .file-size {
+            color: #98a1c0;
+            font-size: 0.8rem;
+        }
+
+        .download-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid #ffd966;
+            color: #ffd966;
+            padding: 0.5rem 1.3rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+
+        .download-btn:hover {
+            background: #ffd966;
+            color: #0b0e17;
+        }
+
+        .footer-note {
+            margin-top: 3rem;
+            text-align: center;
+            color: #4d5670;
+            font-size: 0.8rem;
+            border-top: 1px dashed #2f3650;
+            padding-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="logo">
+            <i class="fas fa-crown"></i>
+            <span>PREMIUM SOUND VAULT</span>
+        </div>
+        <div class="back-btn hidden" id="backBtn">
+            <i class="fas fa-arrow-left"></i> BACK TO FOLDERS
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="folders-view" id="foldersView">
+            <div class="section-head">
+                <i class="fas fa-folder-open"></i>
+                <h2>Sound Libraries <span style="color:#ffd966; font-weight:300;">(45 folders)</span></h2>
+            </div>
+            <div class="folder-grid" id="folderGrid"></div>
+        </div>
+
+        <div class="files-view" id="filesView">
+            <div class="folder-header">
+                <i class="fas fa-folder-open"></i>
+                <h1 id="currentFolderTitle">Folder Name</h1>
+            </div>
+            
+            <!-- NOTICE BOX - Yeh har folder mein top par dikhega -->
+            <div class="notice-box">
+                <i class="fas fa-info-circle"></i>
+                <div class="notice-text">
+                    <strong>🔊 Audio preview not working?</strong> Don't worry! Just click on the 
+                    <strong>"Download from Source"</strong> button below any audio file. You'll be redirected 
+                    to Google Drive where you can <strong>play the file directly</strong> or 
+                    <strong>download it</strong> to your device. All files are safely stored in Google Drive.
+                </div>
+            </div>
+
+            <div class="audio-grid" id="audioGrid"></div>
+            <div class="footer-note">
+                <i class="fas fa-download"></i> All audio files are hosted on Google Drive
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // All Google Drive links you provided (total 254 links)
+            const driveLinks = [
+                '1-ef9brqsR-T0iCwbV89AS1F1MSoLgJY2', // 0
+                '18lj71E_HaBhlYu1Xl3TMdbYwWkCVMY_L', // 1
+                '1gNXo5ruEB7cPVZ7T0uunSnEKAzdOG_q5', // 2
+                '1CWXzmudCRt1UoO7JZ6O0xLD9DjBMp_xH', // 3
+                '1PxRXxPshUSscbEBC3ifqbu_LBfANrcie', // 4
+                '1dY2vLtHhYliblQkHQhXqj1G62izgZ43I', // 5
+                '1VIvm_cGLr8Hh-xyVlCptrBoTU1ipOXSO', // 6
+                '1Gf7shDv8LmsuI79dhgDmkU09TvGJOEtz', // 7
+                '1uPyaQAxFsd-M-_OlAD-1ah-ogy8E1T-U', // 8
+                '10jT68YcMdHu4o-a-rgEYKdDpTbzfCCg3', // 9
+                '1lFOla2eQIz3CiRVrD0po2t7fkTapHPNW', // 10
+                '1Fk1VTjXMUPZhf5Rvz8wKqDMPBftDGnjN', // 11
+                '1im23MO4gttoCweXIvJjfybmPZPRsDAkk', // 12
+                '1VBqbOeGGYSRQYSGPZED9GBSeom9mlbvB', // 13
+                '1TL7DxgO6AdSKcNh8xfWO_BosQMxTbV0U', // 14
+                '1rtjp4Fzej5zwnbdxk8EtLxQaQ16ezo4T', // 15
+                '1NIpU_FhHdIaaCItTFKWmRj_cDDsl8iK8', // 16
+                '1bx_PjcqjG0Gwq3gojoK_UdGMwL6WNrxH', // 17
+                '1qUVlHqMBWWZSmOL9wZJebZooK5IVHGnQ', // 18
+                '19XdVOghw1ITEM1Z-45WFGqK5uRuhbNXb', // 19
+                '17w6WPHEmcvTxQBF5iDXvN_ALDxlV3AJQ', // 20
+                '1nlVPZ5_Yw3A893G2S1HLaK0YEgzPMxkK', // 21
+                '1R8G5JYWgPjy20YQOxN1b8aMnwY4GhslT', // 22
+                '1JrZM5tOB4AG58JfAWRrUVpYaK6ql9GGZ', // 23
+                '1pJaiH2onFr-kfi41UgpSAm_TYBLoaLWM', // 24
+                '1UbmfGQtcGnwDjg6xVK6S45A5Lik9B3Kz', // 25
+                '1OvkXpVoEtmmpKkUl6KCw6lOd3-c1lMtH', // 26
+                '1kZ_XZRfRImv-uNDzRVNY4DAWk1XB55cd', // 27
+                '13NMCM0pMYmF2EKi85lXZ00tIafOsLtlq', // 28
+                '1klfDWsL__VY4pPXuCCpQ3d9rbKnGfHPI', // 29
+                '1FjfyEePRxEju5lgeP7f0CG0QgqDnxdvI', // 30
+                '1YuRlJ10Ab7jMCvFnM1WJrjVl1m6Sw228', // 31
+                '1OLIOgiwMHK6DFZSWRJQ6q1WliDl9fyfx', // 32
+                '1MztsX6MeVVM-Z0a5gkdkzQP5A2MQemkg', // 33
+                '1QkrjhcH-rJFaxU5MYMeKYBMI48FHABjX', // 34
+                '1zfzgg8cjPilIktmioGsRxlRxg9woNvvi', // 35
+                '1B7mysF-gpu6307TkdicRQJUATaX7LIc1', // 36
+                '19jkTnJ1amxp4_OJxNbSM4bWk2SL8TYeD', // 37
+                '15GR3_LzF8FHmPMX1aZAl9V00Vq7ZF_V4', // 38
+                '1O42i-GUwVB3i4BnBXLqPmJurJF65sChg', // 39
+                '19cSs_WdKjx8ou2y5obPgILIekwEUBz0_', // 40
+                '1GalWJXJeo-YbdxeAMAFy3je5_ZvJBFix', // 41
+                '1MajixagrGjERwRPGv22VnVoqwGMS-G-e', // 42
+                '1NCdLFbn9A26t6gtOg0ZHkVdh6OhFAae8', // 43
+                '10QoHjFPP7XPoHU-lK8EawjrMiUkahtjG', // 44
+                '1zOfW7_e_qGqlq9Y06F5W_IyoYt9Q5Kfs', // 45
+                '16_A3IEsWrDzxMcIRaBAYBBFKrrFLLfTu', // 46
+                '1qX842D7sAtYGqis2ppWgdn_nWJQn3ZP3', // 47
+                '14grBGFQC_uI1S2_2cksHkeyJRPfJVhVn', // 48
+                '1zh9HPrQPO7JqutDePtEbul1tuaBocwzX', // 49
+                '1Tve2v_S4RZTMI8-kpUGnrsUNOLFVlo05', // 50
+                '1H9I3Mt6LiYCUL9ZI5vajzCVJZjEZI5hG', // 51
+                '1efkHii4UCDN3jnVVkNa-KlkPJEy7Gbqd', // 52
+                '1qw9W8rs9pccSa2ac2tkuxlSu_JqrlQiD', // 53
+                '1CGGUERGW2g6t9UVEEgukbL-ErpdEL6ws', // 54
+                '13wZgmez96obfPk4SizMdSL9wCJJaBEV9', // 55
+                '1pP8eMfIQtiXbqmBPteJAdo27V9msejN0', // 56
+                '16l9DJTsPCWJonwrDDKkZ9NR973-h1GoC', // 57
+                '1oBg2Jud7-0npoV3r-CX4wAN4YyPKySYm', // 58
+                '1BXU6HRSdzhZb0ENC85JnSNPFnvXqqg_s', // 59
+                '1sKiyWqHCIC7qj9amXbKWclnz8NsG7F1A', // 60
+                '1iIGua1tZEbuhh23YgYvZbaAbVz4xSqL2', // 61
+                '1ry_Sixyv_MwI0rDFMutKA7ytO9Vb_R7P', // 62
+                '1-c3E_OMNnKhiKgzcSdvYRiE7oyx1TMwt', // 63
+                '1PSKBRXq0-WM6YZric9HsC0EiLje7b3Hk', // 64
+                '1H1GNWZJyOlpGocjffSPvzLN-LIig4sNl', // 65
+                '1WxgpxkrRsTEIGXTBtzc5UzQeoDDEp61f', // 66
+                '1YF9_-4zcAzknbWOxWAjQO3eMR-djZUDS', // 67
+                '1rh7jlkJ08bCAmFE75A3Cb_UEIUxzd-nv', // 68
+                '1qJw0yjsuzNZ3bZ3BXbSH7xiuDdL4mH9Z', // 69
+                '11m8gglZJYx-NJGeEvgq9KSdk4p1zNUSU', // 70
+                '1UksIYjV3c12FTKJfuS_3qZhg2zKB30Qr', // 71
+                '1fjsN0dBSAMhi4uML08Lwc-0FL-rBifXH', // 72
+                '1itYAXaLN2srlAfT2Oq2m5-NBeXTpJXfO', // 73
+                '1JEVOqetaMZt7ajddIafm0XatcP-5sRx8', // 74
+                '1QYXdxM4i9MUZaWsYPbNjm9NBSjx78KOT', // 75
+                '1jxRr4CI1h-j1TJ274wzw4JiEiknk9mjZ', // 76
+                '1GKypqpPLwnjHLEk-yeQo4SgoUJrLc_gm', // 77
+                '1t8Rhs2cpQj7St_EduXkjXtMN32rznZti', // 78
+                '1bIPjMvHtfrlbCuY2TPdp5C74Ykv448n9', // 79
+                '1B5kY7DPAd3fSLRjkgHFaSiGq4GksIZDq', // 80
+                '1sdinYHF44nVSrFmUj1s5vrcwuZ2cpZny', // 81
+                '16EjensT9LAGrIfCGUKGRrs0T2VKUze7P', // 82
+                '1uP_KRu33hw_loDFc1aoQCCyoIFVEmTph', // 83
+                '1JOxe0ASv9xNFXecacID-SZ8UF01cqppF', // 84
+                '1ssMM1hhmeBuzd5ct4WWK32l4XWhtSRim', // 85
+                '1j__aV30jbvfmjtm89eD3DOcdJ5fgSUZk', // 86
+                '1u4JfNQb7UxGK36LE-djJ2Gc2cxUZ9zo1', // 87
+                '1j3uN_r7uTkNN0hg1MaKBfATxn5jow5To', // 88
+                '19tA45JYNmg8befjBiQMJ9Tl-tY6vdGBA', // 89
+                '1Ixe6VPmbyzuTzOLC7KfwhsAzxEpPxOpe', // 90
+                '1UBKNvywXs9ZUM6Xx8QhU-uTCd58Tejz3', // 91
+                '1UIdqqOnkTjh_nCGR4bsR6nGV9u5sVPgQ', // 92
+                '1D8xZVGIbwHD_PlRp3cXJVjNG4obQigb9', // 93
+                '1FMxeBd5BXgqpVZ8c7oHF9DXAIqYXeSqZ', // 94
+                '1ISY1y8PympwBmlFL3PZGDVXBQGgm_kkM', // 95
+                '1IicuvLBh9XjzkOZyBNPv8FuOd3fqJiEF', // 96
+                '1owF_FnkIavMg75wI5rqJFlL4St-WcubX', // 97
+                '1y7kVvLyW_mOdBNlL4KTCd4XlbhN2e8lL', // 98
+                '1Sipm7hT7W1o3lDa6u5Z1UY-N8HkAGo85', // 99
+                '1qIX7erK6c9ro_vBY-jzZXsKAUOjblCUM', // 100
+                '1VyYSK5I-Oj_Gt4rFTao3NiY9moeKWgGM', // 101
+                '1X9OwfhB6e-0IARSIbjuvgeG4I15kJePJ', // 102
+                '1wKylCtvFXYMYvuHgsPemGQ6ZguCeCITc', // 103
+                '1k7zbr_j12hP3E2MEERuqExWwAiATZjZG', // 104
+                '1NZHKa42BkqcgF1eXbYI-Cq5MNFeG7p1B', // 105
+                '1six_qsjqMj9r10yZpMznza7xqCyfaSzE', // 106
+                '1Z6YTrWat4dmeanlk7aRL5HsTZxGkKXAM', // 107
+                '1-zMU2H4HW4XQAeBum-AhXfx2W2FVpXjR', // 108
+                '1OHNsjirrPDgsPROoSBSPgNNjelSLXKgw', // 109
+                '1Qsc-LA3EJsFfpNX93hQgObcPs1vdPr0P', // 110
+                '10UWpy5aHBzVp8RllONFMzg-2mSDx8L74', // 111
+                '1-rCMjsDPD-L6F05_O4TCW-UiYiOZG76q', // 112
+                '1aMZpChXV6mfUhAIjq39ctcOx4wVxnPuq', // 113
+                '1QdNhZ0tcjSKLRjkLaodEb2oV1iAv__eN', // 114
+                '199oZtr5nGZTRF4qlcWmOlQuC5xypUslF', // 115
+                '1lW6-N_UF0wP7yi9xCmW9qvJmdFfG2eHc', // 116
+                '1h1JKQm60dFJ-KxU4Ud6bZDXOmYN0FbCf', // 117
+                '1uE0Ljh5E4s1EOpkaqMT2p5KX_gis1hfo', // 118
+                '11cgD7yLYDY8LTl4t3idvbyMgjugK8qoW', // 119
+                '1P3nQuCyZ1gEvYMcuIkhLSCNc9885LpzH', // 120
+                '152MAAsWEquVIyqsVbODyEGjgEe77PwbH', // 121
+                '1oOCY9_Aq67VPGtHTb9BuHwR70Tke5Jb7', // 122
+                '1MYvzbMhemt_8WPmbPv-G72kQt9HSRYsg', // 123
+                '18uebpbZhMbway85ggjhxUF1Y2pEVgjUi', // 124
+                '15XKsbT79iBvCbSo5qlGAtEPtIbBDE8o9', // 125
+                '12WJlEWE-7pgzuja9h_0ZxbL2fxbR7Brt', // 126
+                '1bBqYiTEqDQQGCdTGaKOWfGn0wgC0a24H', // 127
+                '1ulzb3HEW8zUivi5g5VwaxTtZInkjLYc-', // 128
+                '1cHSu4eJZ5ioc7MaRzO8eYLF4eW9ewT2b', // 129
+                '1fI9aZ5-uI0XGTqn_HjiJTJAaSrGN405K', // 130
+                '1-r-W_63H_M3fmtLj2k62jfm7lzozERhD', // 131
+                '1f0YySzY8fJwsVvz2mhRne2MduvUgA97a', // 132
+                '1BpTqxrvBFgDAuwe2g_dJcHA1VI9Q2HuO', // 133
+                '1nb0lYyJ2qzL6uRsaeuEMCaHIEb_bTgst', // 134
+                '1zQ8IIiFvC8YBzK0oMdr9g723LdfoOMNG', // 135
+                '1X1I_QLgM1zLfUv3AjBzn8f3W2s_22OJO', // 136
+                '1WI7dcmxj1cor1S6DleUCh_7symIiyhsH', // 137
+                '1Uec-TJ20PB0t2yu9Vg8vcX-ymPm71n00', // 138
+                '1wZBbdK6E0rmYKGus3QXZpJF0GzwSGW71', // 139
+                '1W0vWedNdjBd7j4ghO6tryU67jLH_QSVq', // 140
+                '19BcGUJdbjmmFo8sfJTTEmYAJmZxedKr0', // 141
+                '1No6x1FPQ0tFXhLBYX_CyKc1v0HIAFgmd', // 142
+                '1JNaPcGxbBbZCHel67TUix3wlgGk8Mj7H', // 143
+                '1ga59hXgfXBFGY5M5l49lZ4EtS_9UVhJK', // 144
+                '1XSI7SRQhHZgVij6In3ae7Kt8WTq6NtKF', // 145
+                '1X3BYOfXRaMNxjKFDMp3CTT2-YRk_b6N2', // 146
+                '19WGWIPTMIOqqWk9OGwDnI7fbKiXmGQNO', // 147
+                '10mlAklH6aFNV6X7Q29oHFU281TleedIn', // 148
+                '1E2UtDaG_OywSvUy02nUuirhVheiVI3iG', // 149
+                '1tKlqi7l-UNe5N9MkneGyGzkxWRgn4j99', // 150
+                '1tiIq4bZSn26rRcWcUsXDGVLkTpIBzf_3', // 151
+                '19Up-LBZ3mnRRGzknV-syIdh8gTVxw-lz', // 152
+                '1pArbvezWWOQCRvHHTmPcGjVm8t_fj6nD', // 153
+                '1SrWjhmG05CwZzmTFHSEF14lNbEBCFaCH', // 154
+                '17-Hfq7IFiAi8NH7LnTeNvqjzxPyL40QA', // 155
+                '1xHRfP_nyEb9DDlOfzgA-XuvetVfvBeUB', // 156
+                '1sCUCA2ndIzLBWohDJzgY5bqmbO63_NoQ', // 157
+                '1NQ0F6PGM9ANNJ3PKmBrN91HoKVm1K2EX', // 158
+                '1KQ0mGkw_4ZMk71qqj1-WQRpsWfgytloY', // 159
+                '1MshEHzBDGpizWvj0THogpRM-37FWrKVd', // 160
+                '1c02OuF6vrF9vSpBU-9D7lnabXqGiYkYs', // 161
+                '180IZQLv8kFHBUmEaeFQctymQNBtq1YUn', // 162
+                '1SoBqf6g_obdVEO_pV_Bx9IIgPR8iZUVn', // 163
+                '1AbvriNIS-hxkeksWp9oMXQMgcYyvvkSD', // 164
+                '18hrEZ0Yda3D9biJsDWQ5cTvQHXxrlFhD', // 165
+                '1iCVLuYW11tp__4WKWnI2DgdfjguXvXK3', // 166
+                '1uY_1fYVhHnAdYl4_2kj70NO2E-TBHqf-', // 167
+                '1C53LZWcv-znSjcTF7yzzm83nWjsl_otK', // 168
+                '1sve9d81T8W0-NfJ8wgX5XZrN_mcVO5W2', // 169
+                '1J9x96rXtdastMjeYCq0jAktSTt10yvRm', // 170
+                '12y0iKH-QJ16QwIQil0f6Ldr77eWWsogC', // 171
+                '1MYaQnaVkEwwAOEBSXHTZ2D-d9WeU6-8c', // 172
+                '15ibXONpouWryutTgQsR-JwTceXOR7_tc', // 173
+                '1pAUzEZjG6-dR9UjV52QNnJ4rYNy2UU4P', // 174
+                '1cj6UHMr-H3sc9Pez56Rrx_aF9DX9Cshb', // 175
+                '1lX3p9vM0ouWRl96XVEW2dmPtl0i2PQ0x', // 176
+                '1b7BvAOypRfZJ5OMYyzBOJx5czlNZb1OK', // 177
+                '1Z0p1so2qIpAW0knyf7blfIpthZX_POPN', // 178
+                '1Szv0zk3XMJ5o8lJQE3KdXPtSyd8qSwg5', // 179
+                '1E4ZQimpm3ShxD71_Xs7rAf-L_QeK-Kbr', // 180
+                '1Y2FLdU-rY0Vi6aatLydbrW9Z7-DP2Vcf', // 181
+                '13ODLpu9yzWlJYAQhxEYwKHH3UXmq10Ep', // 182
+                '1QW1s80N0dYsdjucuERWlxiCxECcFqckE', // 183
+                '1aR8EtuxhErtKY20h3qz0LmoJ8W8wLEvK', // 184
+                '1EJWGLB-fXNuYQtoOTYfs3c5IPHxUF7BZ', // 185
+                '1lw653IYiC3iCMPJ2DKZUgPXl9IS1553U', // 186
+                '1t94FGMrxn7w0tIOtApY81_zkRQ3Em5Rp', // 187
+                '1XAcj_64jKJC8gnqQQqopr3FQj1TEsQH8', // 188
+                '13-A7yVVfe82Y64Ox-bRAQvfBHqYweuES', // 189
+                '1kKFjMSGbhK9NtjgzL9EISReRdRHZO3A8', // 190
+                '12QqqZPTkH01pXApNiNy0QjUmC3oBvytk', // 191
+                '1y17x_cNSh71gyEzZ3qpiEEvuUM68GTj7', // 192
+                '1Eg8tzpVMse7-ccue-1UCR8RUgyfwTGiK', // 193
+                '1oSO2CEOK_RAP-QhxGtC-jC2_iMSLUjUf', // 194
+                '1qG_ApXHdaykHYvS3ImlmIDazDKsezi1O', // 195
+                '14SGWv1FXFOGv9Mzce_Wm6xqNZ7fisPWL', // 196
+                '1xx6skjnJBCCbIVhzhsuWG_ykM7O-s69z', // 197
+                '1goUyLxH_LzSS9bOVDMGNMMCiMqaR8Z9b', // 198
+                '1OcBYnMGkl1-NbuZWejObN9Ynuvy_PsPR', // 199
+                '1YvHhfp-lA2kWHsM-yPWmrCKMJ_HJVuNu', // 200
+                '1AEqKkUyYBgNv00k829FXybLeacuCwjuV', // 201
+                '1O4ULqB8Y3ZEElV7UghO0pRgsWhoErfux', // 202
+                '1ynFPUxQ5z4zM85x4k72uHvWnSEtioW2G', // 203
+                '1wx5nCjWv62Em4bHInDn_xqewNc2uziXU', // 204
+                '1tVNYnVvjvM9GB2yGbjQF0Vji5AbERhOU', // 205
+                '1BmpqIIiadbloKR7TyWiCAyLLsBjw1ZGN', // 206
+                '1Zejb8hlcYoAL7XV_9LmZKLVwPU0fFWDE', // 207
+                '1Tqij3QJR1T7VKc96Dq29y3yPf2PZrdnV', // 208
+                '1-xXxdhU2HCtpKXS_5Zck__953BkEuBm3', // 209
+                '1bVMK7H-o_BaNZxqp8IEL_o-6NtYZND9t', // 210
+                '17Vy4cRtg67My9CeNGAM_CdqupDv2Plhj', // 211
+                '10VDjEhA08TTgoo0CYqOTouXr-b-i4lkC', // 212
+                '1t6Ond0l8rBnOFP8qqerNKretrknevraG', // 213
+                '1be5xfcQ0X8CQbbkE8YHlGxVPyyq5l2bJ', // 214
+                '1__Qg9vg87TVbSmyZmMLOfr3kL9Inqv7u', // 215
+                '1YcP3_NvOj1zp4u9hD8J9LyAtNF3eqEMD', // 216
+                '156NxQ3Li57Mrr662LZQxMj5jK-GU7ZFC', // 217
+                '1EM89AJkA8dvnyR3KGLD8LGswEfn0aua2', // 218
+                '1ZDdFjCxn5y6jhhxTtU3uMlneXx2CkfGo', // 219
+                '1FECVgYN-IZsDGCji046Qe6mprs-kRL9Y', // 220
+                '19QdSSxM08pgEIA7D1hAddRao3jgS5G2N', // 221
+                '1S8DEAtvF-_8MqrNp782lz7AnAdKeDSV3', // 222
+                '1bi7uKSzARcRZbEZvBFMoyoeZxhtJ9USe', // 223
+                '1hOACEmXQk6O0nxf4mbvQjMgnTy0SZNKE', // 224
+                '1_UQpocSr3U1bDxXGkfqUKn1YO2-vGN8z', // 225
+                '1iDDGbQ9wT493BbGaKnx4VnPIak_Y11bS', // 226
+                '1ZIm2xOW6kfH9kqLu6jl40sDdty9yF_n8', // 227
+                '16cTmgoEdf6hq7t-UvMLmETb9K_O2IhAr', // 228
+                '1YPCur_-_E-vSpGMWiyAXefxeblXFqj1J', // 229
+                '1MgyPGhVaSwnu__KygNdZDguJnBEz5ePy', // 230
+                '1e1LIMIq2hEH-zwOwIjtDkTuLOWj17s3i', // 231
+                '13iC9E2o7IypQUGXQi2I0e2DtZHnwW0Bg', // 232
+                '12IVmCzrf8nhfWiWYt1341oDFs30OGeW5', // 233
+                '11w8mPywxaMA9BeFZi_4K3QboI4eHGvSJ', // 234
+                '1ETD0bl8Vs6rM5-_xWNTpJqluqu0sg5gF', // 235
+                '1fd1o4xOEuNfoy5Fcv0rsg3kVswUo4ifu', // 236
+                '1RDgN5Y1SbkKVBWurm6reTZHNTw3NngaM', // 237
+                '1pwXVWikdg2IOq7l6iXmn9Q_RyPLQSQPW', // 238
+                '1sutQ0QYPwZPLte4orAobrflBUFtOKYqg', // 239
+                '1SFl7XI0kSpcIenitXwnoFk1_5K6_LxzM', // 240
+                '1hD1KMRRHcPAhMwv8TKBSZjv1XXLn75Ym', // 241
+                '1iOa1LyfK1ahbCaMh4Vg6-SUF8zsjUFIO', // 242
+                '1-w2GAAV-9XjR20H0eNS4MUwzqu8mH6Ea', // 243
+                '1C5Ws8F46al9OlW-e_xm38Hg9B_JxCurF', // 244
+                '1x-cxUOjnhiDFsIH7c9PunJAZ-rl2qWD3', // 245
+                '16v4VLoD6UcsKm3HUZ58PzXfihYZ5lrrp', // 246
+                '1CuUnDkjlYdmSsS1_wgn3fkJ1wEWIy3mi', // 247
+                '1Ze5kgvDedNYVYShhR8LGTkZSOlTEZqNW', // 248
+                '1yk-W_RYCWBTdY47nontmA4gehootcVWv', // 249
+                '1H7eyJwyUaWPdsckxUlMJE2keBVhpTyXi', // 250
+                '1edx-PRKf66hlkn_9BL4002xdC6xUgrKG', // 251
+                '1_HIwfU4wDO_8yy_cZ1eGOyIoupFPxO9J', // 252
+                '1hT26IntlKmaJ35j3hD5XObDisxSsUyrl', // 253
+                '1UjOAQsuSkC-xLTbWIlwVA-DTrA_9mV55'  // 254
+            ];
+
+            // Create 45 folders with generic names
+            const folders = [];
+            let linkIndex = 0;
+            
+            for (let i = 1; i <= 45; i++) {
+                const folderName = `Audio Folder ${i}`;
+                const files = [];
+                
+                // Each folder gets 4 files
+                for (let j = 1; j <= 4; j++) {
+                    if (linkIndex < driveLinks.length) {
+                        files.push({
+                            name: `Audio ${j}`,
+                            size: `${Math.floor(Math.random() * 2000 + 500)} KB`,
+                            link: driveLinks[linkIndex]
+                        });
+                        linkIndex++;
+                    }
+                }
+                
+                folders.push({
+                    id: `folder-${i}`,
+                    name: folderName,
+                    files: files
+                });
+            }
+
+            // DOM elements
+            const foldersView = document.getElementById('foldersView');
+            const filesView = document.getElementById('filesView');
+            const folderGrid = document.getElementById('folderGrid');
+            const audioGrid = document.getElementById('audioGrid');
+            const backBtn = document.getElementById('backBtn');
+            const currentFolderTitle = document.getElementById('currentFolderTitle');
+
+            // Helper functions
+            function getDriveEmbedUrl(fileId) {
+                return `https://drive.google.com/file/d/${fileId}/preview`;
+            }
+
+            function getDriveViewUrl(fileId) {
+                return `https://drive.google.com/file/d/${fileId}/view`;
+            }
+
+            // Render folder grid
+            function renderFolders() {
+                folderGrid.innerHTML = folders.map(folder => `
+                    <div class="folder-card" data-folder-id="${folder.id}">
+                        <i class="fas fa-folder folder-icon"></i>
+                        <div class="folder-info">
+                            <div class="folder-name">${folder.name}</div>
+                            <div class="folder-meta"><i class="far fa-file-audio"></i> ${folder.files.length} sounds</div>
+                        </div>
+                    </div>
+                `).join('');
+
+                document.querySelectorAll('.folder-card').forEach(card => {
+                    card.addEventListener('click', (e) => {
+                        const folderId = card.dataset.folderId;
+                        openFolder(folderId);
+                    });
+                });
+            }
+
+            // Open folder
+            function openFolder(folderId) {
+                const folder = folders.find(f => f.id === folderId);
+                if (!folder) return;
+
+                currentFolderTitle.textContent = folder.name;
+
+                audioGrid.innerHTML = folder.files.map((file) => {
+                    const embedUrl = getDriveEmbedUrl(file.link);
+                    const viewUrl = getDriveViewUrl(file.link);
+                    
+                    return `
+                        <div class="audio-card">
+                            <div class="audio-icon">
+                                <i class="fas fa-wave-square"></i>
+                            </div>
+                            <div class="audio-name">${file.name}</div>
+                            
+                            <!-- Google Drive Embed Player -->
+                            <iframe src="${embedUrl}" class="drive-player" allow="autoplay"></iframe>
+
+                            <div class="download-zone">
+                                <span class="file-size"><i class="far fa-save"></i> ${file.size}</span>
+                                <a href="${viewUrl}" class="download-btn" target="_blank">
+                                    <i class="fas fa-download"></i> Download from Source
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                foldersView.classList.add('hidden');
+                filesView.classList.add('active');
+                backBtn.classList.remove('hidden');
+            }
+
+            function goBack() {
+                foldersView.classList.remove('hidden');
+                filesView.classList.remove('active');
+                backBtn.classList.add('hidden');
+            }
+
+            backBtn.addEventListener('click', goBack);
+
+            window.addEventListener('popstate', (event) => {
+                if (event.state && event.state.folder) {
+                    openFolder(event.state.folder);
+                } else {
+                    goBack();
+                }
+            });
+
+            window.addEventListener('load', () => {
+                renderFolders();
+                const hash = window.location.hash.substring(1);
+                if (hash) {
+                    const folder = folders.find(f => f.id === hash);
+                    if (folder) openFolder(hash);
+                }
+            });
+
+            const originalOpen = openFolder;
+            window.openFolder = function(folderId) {
+                originalOpen(folderId);
+                history.pushState({ folder: folderId }, '', `#${folderId}`);
+            };
+        })();
+    </script>
+</body>
+</html>
